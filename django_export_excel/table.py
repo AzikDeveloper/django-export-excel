@@ -25,7 +25,7 @@ def _get_deep_attr(obj, source):
 class Column:
     def __init__(self, header_name=None, width=None, source=None, dehydrate=False):
         self._header_name = header_name
-        self.width = width * 100
+        self.width = width * 100 if width is not None else None
         self.source = source
         self.table = None
         self.column_name = None

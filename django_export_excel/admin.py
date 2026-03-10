@@ -6,10 +6,11 @@ from django.utils.translation import gettext_lazy as _
 
 class ExportActionMixin:
     def __new__(cls, *args, **kwargs):
-        assert cls.excel_exporter_class is not None, (
-            "You must define a excel_exporter_class or get_excel_exporter "
-            "method in {}".format(cls.__name__)
-        )
+        if cls.excel_exporter_class is None:
+            raise ValueError(
+                "You must define a excel_exporter_class or get_excel_exporter "
+                "method in {}".format(cls.__name__)
+            )
         return super().__new__(cls)
 
     excel_exporter_class = None

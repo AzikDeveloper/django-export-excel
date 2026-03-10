@@ -26,10 +26,10 @@ class Style:
         self.bold = bold
         self.italic = italic
         self.underline = underline
-        self.font_size = font_size * 10
+        self.font_size = font_size * 10 if font_size is not None else None
         self.font_color = font_color
         self.rotate_90 = rotate_90
-        self.height = height * 10
+        self.height = height * 10 if height is not None else None
         self._xlwt_style = xlwt_style
         self.center_text = center_text
 
